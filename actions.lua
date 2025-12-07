@@ -1,6 +1,8 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 
+-- Tab bar configuration
+
 local keys = {
 	{ key = "d", mods = "CMD", action = wezterm.action.CloseCurrentPane({ confirm = false }) },
 	{ key = "|", mods = "CMD", action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
@@ -22,6 +24,14 @@ local keys = {
 	{ key = "DownArrow",  mods = "CMD|SHIFT", action = act.AdjustPaneSize { "Down", 5 } },
 	{ key = "LeftArrow",  mods = "CMD|SHIFT", action = act.AdjustPaneSize { "Left", 5 } },
 	{ key = "RightArrow", mods = "CMD|SHIFT", action = act.AdjustPaneSize { "Right", 5 } },
+    -- create new tab
+    { key = 't', mods = 'CTRL|SHIFT', action = wezterm.action.SpawnTab('CurrentPaneDomain') },
+      -- Close current tab
+
+    { key = 'w', mods = 'CTRL|SHIFT', action = wezterm.action.CloseCurrentTab { confirm = true } },
+    -- Navigate tabs
+    { key = 'Tab', mods = 'CTRL', action = wezterm.action.ActivateTabRelative(1) },
+    { key = 'Tab', mods = 'CTRL|SHIFT', action = wezterm.action.ActivateTabRelative(-1) },
     -- copy/paste
     { key = "c", mods = "CMD", action = act.CopyTo("Clipboard") },
     { key = "v", mods = "CMD", action = act.PasteFrom("Clipboard") },

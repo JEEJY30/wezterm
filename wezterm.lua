@@ -14,6 +14,9 @@ config.initial_cols = 120
 config.initial_rows = 28
 config.font_size = 19
 config.line_height = 1.2
+config.use_fancy_tab_bar = true  -- Use simpler tab bar style
+config.tab_bar_at_bottom = false  -- Keep tabs at top (or set true for bottom)
+config.hide_tab_bar_if_only_one_tab = true
 
 -- Optional additional colors
 -- polished color config for wezterm.lua
@@ -83,11 +86,12 @@ config.colors = {
 
 -- subtle vertical background gradient (optional, looks nice)
 -- If you prefer absolutely flat background, comment out the block below.
-config.window_background_opacity = 1.0
-config.window_background_gradient = {
-  orientation = "Vertical",
-  interpolation = "Linear",
-  colors = { "#06070a", "#0f1116" }, -- top -> bottom (very subtle)
+config.window_background_opacity = 1
+config.window_background_image = '/Users/giorgigorgodze/purple charectar.png'
+config.window_background_image_hsb = {
+  brightness = 0.13,  -- Very dark for readability
+  hue = 1.15,
+  saturation = 1.5,   -- Slightly desaturated
 }
 
 -- tiny polish for spacing
@@ -100,7 +104,7 @@ config.window_padding = {
 
 -- Window Decorations (correct spelling!)
 config.window_decorations = "RESIZE"
-config.enable_tab_bar = false
+config.enable_tab_bar = true
 
 -- Return the configuration
 return config
